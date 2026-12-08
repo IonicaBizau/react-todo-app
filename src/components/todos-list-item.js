@@ -68,11 +68,16 @@ export default class TodosListItem extends React.Component {
     }
 
     editTask (e) {
-        this.props.editTask(this.props.id, this.refs.task.value);
+        e.preventDefault();
+        const task = this.refs.task.value.trim();
+        if (!task) {
+            this.refs.task.focus();
+            return;
+        }
+        this.props.editTask(this.props.id, task);
         this.setState({
             isEditing: false
         });
-        e.preventDefault();
     }
 
     deleteTask () {
